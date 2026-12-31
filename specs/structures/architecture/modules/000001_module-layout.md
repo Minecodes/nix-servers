@@ -1,0 +1,84 @@
+---
+id: "000001"
+title: Reusable NixOS Server Module Layout
+kind: structure
+status: approved
+owner: Minecodes
+updated: 2026-12-31
+diagram: component
+implementation: null
+scope:
+  - .
+---
+
+# Reusable NixOS Server Module Layout
+
+`nix-servers` must export the reusable NixOS modules and external inputs shown in the diagram.
+
+## Diagram
+
+```mermaid
+flowchart TD
+  Nixpkgs["nixpkgs"]
+  SopsNix["sops-nix"]
+  SecretsFlake["Minecodes/secrets"]
+  CodebergRepos["Codeberg app repos"]
+
+  FlakeOutputs["nix-servers nixosModules"]
+
+  BaseModule["srv.base"]
+  SecretsModule["srv.secrets"]
+  WireguardModule["srv.wireguard"]
+  CaddyModule["srv.caddy"]
+  CapModule["srv.cap"]
+  CapGateModule["srv.capGate"]
+  StalwartModule["srv.stalwart"]
+  PodmanModule["srv.podman"]
+  NativeAppsModule["srv.apps"]
+
+  Nixpkgs --> FlakeOutputs
+  SopsNix --> SecretsModule
+  SecretsFlake --> SecretsModule
+  CodebergRepos --> NativeAppsModule
+
+  FlakeOutputs -->|exports| BaseModule
+  FlakeOutputs -->|exports| SecretsModule
+  FlakeOutputs -->|exports| WireguardModule
+  FlakeOutputs -->|exports| CaddyModule
+  FlakeOutputs -->|exports| CapModule
+  FlakeOutputs -->|exports| CapGateModule
+  FlakeOutputs -->|exports| StalwartModule
+  FlakeOutputs -->|exports| PodmanModule
+  FlakeOutputs -->|exports| NativeAppsModule
+
+  SecretsModule -->|keys| WireguardModule
+  SecretsModule -->|env files| CapModule
+  SecretsModule -->|env files| CapGateModule
+  SecretsModule -->|credentials| StalwartModule
+  SecretsModule -->|env files| NativeAppsModule
+  CapModule -->|challenge API| CapGateModule
+  CapGateModule -->|forward_auth| CaddyModule
+```
+
+## Elements
+
+| Element | Path | Meaning |
+| --- | --- | --- |
+| `FlakeOutputs` | - | Flake output set that exports all reusable NixOS modules. |
+| `BaseModule` | - | Module for firewall, SSH hardening, and admin user setup. |
+| `SecretsModule` | - | Module that configures `sops-nix` and host age key paths. |
+| `WireguardModule` | - | Module for the `wg0` hub, peers, and forwarding rules. |
+| `CaddyModule` | - | Module for Caddy reverse proxy and reusable snippets. |
+| `CapModule` | - | Module for the dedicated Cap service and Valkey store. |
+| `CapGateModule` | - | Module for the CAP-gate forward-auth verification service. |
+| `StalwartModule` | - | Module for the Stalwart mail server with RocksDB storage. |
+| `PodmanModule` | - | Module for the Podman OCI container runtime. |
+| `NativeAppsModule` | - | Module group for native Codeberg web application services. |
+| `Nixpkgs` | - | External `nixpkgs` flake input that supplies base packages. |
+| `SopsNix` | - | External `sops-nix` flake input that decrypts runtime secrets. |
+| `SecretsFlake` | - | External encrypted secrets repository shared across servers. |
+| `CodebergRepos` | - | External Codeberg repositories that hold custom app source code. |
+
+Reason: One component map keeps module boundaries clear across all host flakes.
+
+Test: Review `flake.nix` and module exports against every element row in this diagram.
