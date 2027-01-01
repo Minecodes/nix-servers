@@ -12,7 +12,7 @@ specs/
     functional/
       network/   wireguard
       security/  secrets
-      services/  apps, base, caddy, cap, comin, podman, stalwart
+      services/  apps, base, caddy, cap, comin, pocket-id, podman, stalwart
     non-functional/
       security/  isolation, secrets
   structures/
@@ -45,6 +45,7 @@ specs/
 | [000010](requirements/functional/services/cap/000010_dedicated-cap-service.md) | Provide Dedicated Cap Instance with Valkey | approved |
 | [000011](requirements/functional/services/cap/000011_cap-gate-service.md) | Provide CAP-gate Forward-Auth Service | approved |
 | [000018](requirements/functional/services/comin/000018_comin-gitops-deployment.md) | Provide Comin GitOps Pull Deployment Module | approved |
+| [000019](requirements/functional/services/pocket-id/000019_pocket-id-oidc-service.md) | Provide Pocket ID OIDC Service Module | approved |
 | [000013](requirements/functional/services/podman/000013_podman-oci-runtime.md) | Provide Podman OCI Container Runtime Module | approved |
 | [000012](requirements/functional/services/stalwart/000012_stalwart-mail-server.md) | Provide Stalwart Mail Module with RocksDB and JMAP | approved |
 | [000015](requirements/non-functional/security/isolation/000015_loopback-only-backends.md) | Bind Internal Service Backends to Loopback Only | approved |

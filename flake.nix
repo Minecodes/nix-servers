@@ -19,6 +19,7 @@
         podman = ./modules/podman.nix;
         apps = ./modules/apps.nix;
         comin = ./modules/comin.nix;
+        pocketId = ./modules/pocket-id.nix;
       };
     in
     {

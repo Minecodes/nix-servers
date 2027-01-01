@@ -4,7 +4,7 @@ title: Reusable NixOS Server Module Layout
 kind: structure
 status: approved
 owner: Minecodes
-updated: 2026-12-31
+updated: 2027-01-01
 diagram: component
 implementation:
   - flake.nix
@@ -17,6 +17,8 @@ implementation:
   - modules/stalwart.nix
   - modules/podman.nix
   - modules/apps.nix
+  - modules/comin.nix
+  - modules/pocket-id.nix
 scope:
   - .
 ---
@@ -45,6 +47,8 @@ flowchart TD
   StalwartModule["srv.stalwart"]
   PodmanModule["srv.podman"]
   NativeAppsModule["srv.apps"]
+  CominModule["srv.comin"]
+  PocketIdModule["srv.pocketId"]
 
   Nixpkgs --> FlakeOutputs
   SopsNix --> SecretsModule
@@ -60,12 +64,15 @@ flowchart TD
   FlakeOutputs -->|exports| StalwartModule
   FlakeOutputs -->|exports| PodmanModule
   FlakeOutputs -->|exports| NativeAppsModule
+  FlakeOutputs -->|exports| CominModule
+  FlakeOutputs -->|exports| PocketIdModule
 
   SecretsModule -->|keys| WireguardModule
   SecretsModule -->|env files| CapModule
   SecretsModule -->|env files| CapGateModule
   SecretsModule -->|credentials| StalwartModule
   SecretsModule -->|env files| NativeAppsModule
+  SecretsModule -->|credentials| PocketIdModule
   CapModule -->|challenge API| CapGateModule
   CapGateModule -->|forward_auth| CaddyModule
 ```
@@ -84,6 +91,8 @@ flowchart TD
 | `StalwartModule` | `modules/stalwart.nix` | Module for the Stalwart mail server with RocksDB storage. |
 | `PodmanModule` | `modules/podman.nix` | Module for the Podman OCI container runtime. |
 | `NativeAppsModule` | `modules/apps.nix` | Module group for native Codeberg web application services. |
+| `CominModule` | `modules/comin.nix` | Module for comin GitOps pull-based NixOS deployment. |
+| `PocketIdModule` | `modules/pocket-id.nix` | Module for the Pocket ID passkey OIDC identity provider. |
 | `Nixpkgs` | - | External `nixpkgs` flake input that supplies base packages. |
 | `SopsNix` | - | External `sops-nix` flake input that decrypts runtime secrets. |
 | `SecretsFlake` | - | External encrypted secrets repository shared across servers. |
