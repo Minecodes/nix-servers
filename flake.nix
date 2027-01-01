@@ -20,6 +20,7 @@
         apps = ./modules/apps.nix;
         comin = ./modules/comin.nix;
         pocketId = ./modules/pocket-id.nix;
+        tinyauth = ./modules/tinyauth.nix;
       };
     in
     {
