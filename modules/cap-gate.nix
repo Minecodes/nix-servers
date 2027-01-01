@@ -1,8 +1,14 @@
 # CAP-gate forward-auth verification service (spec 000003, 000005, 000011, 000015, 000016).
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.srv.capGate;
+
+  policyFile =
+    if cfg.policy != null then
+      pkgs.writeText "cap-gate-policy.json" (builtins.toJSON cfg.policy)
+    else
+      null;
 in
 {
   options.srv.capGate = {
@@ -44,6 +50,12 @@ in
       description = "Send denied clients into the CAP-gate Maze instead of returning 403.";
     };
 
+    policy = lib.mkOption {
+      type = lib.types.nullOr (lib.types.attrsOf lib.types.anything);
+      default = null;
+      description = "Optional Cap Gate policy document mounted read-only as CAP_POLICY (/etc/cap-gate/policy.json).";
+    };
+
     environmentFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -64,6 +76,7 @@ in
       image = cfg.image;
       autoStart = true;
       extraOptions = [ "--network=host" ];
+      volumes = lib.optional (policyFile != null) "${policyFile}:/etc/cap-gate/policy.json:ro";
       environment = {
         BIND = "127.0.0.1:${toString cfg.port}";
         TARGET = " ";
@@ -73,6 +86,9 @@ in
       }
       // lib.optionalAttrs (cfg.capEndpoint != null) {
         CAP_ENDPOINT = cfg.capEndpoint;
+      }
+      // lib.optionalAttrs (policyFile != null) {
+        CAP_POLICY = "/etc/cap-gate/policy.json";
       }
       // cfg.extraEnvironment;
       environmentFiles = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
