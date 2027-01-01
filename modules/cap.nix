@@ -14,8 +14,8 @@ let
       };
       analytics = {
         ipMode = "none";
-        logChallenges = false;
-        retentionDays = 0;
+        logChallenges = cfg.analytics.logChallenges;
+        retentionDays = cfg.analytics.retentionDays;
         anonymizeDays = 0;
       };
       server = {
@@ -79,6 +79,26 @@ in
       default = true;
       description = "Serve Cap widget and WASM assets locally from Cap with autoUpdate disabled.";
     };
+
+    analytics = {
+      backend = lib.mkOption {
+        type = lib.types.enum [ "off" "duckdb" "redis" ];
+        default = "off";
+        description = "Cap analytics storage backend (ANALYTICS environment variable).";
+      };
+
+      retentionDays = lib.mkOption {
+        type = lib.types.ints.between 0 3650;
+        default = 30;
+        description = "Number of days to retain Cap analytics events (0 keeps events forever).";
+      };
+
+      logChallenges = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Record every individual challenge shown in Cap analytics.";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -118,7 +138,7 @@ in
         REDIS_URL = "redis://127.0.0.1:${toString cfg.valkeyPort}";
         VALKEY_URL = "redis://127.0.0.1:${toString cfg.valkeyPort}";
         DATA_DIR = "/usr/src/app/data";
-        ANALYTICS = "off";
+        ANALYTICS = cfg.analytics.backend;
         CAP_UPDATE_CHECK = "false";
         CAP_ERROR_REPORTS = "false";
         CAP_SETTINGS_FILE = "/etc/cap/settings.json";
