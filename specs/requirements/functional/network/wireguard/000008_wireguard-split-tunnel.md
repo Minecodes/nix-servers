@@ -2,12 +2,13 @@
 id: "000008"
 title: Provide WireGuard Hub and Split-Tunnel Forwarding
 kind: functional
-status: draft
+status: approved
 owner: Minecodes
-updated: 2026-12-31
+updated: 2027-01-01
 structures:
   - "000001"
-implementation: null
+implementation:
+  - modules/wireguard.nix
 scope:
   - .
 ---

@@ -6,7 +6,17 @@ status: approved
 owner: Minecodes
 updated: 2026-12-31
 diagram: component
-implementation: null
+implementation:
+  - flake.nix
+  - modules/base.nix
+  - modules/secrets.nix
+  - modules/wireguard.nix
+  - modules/caddy.nix
+  - modules/cap.nix
+  - modules/cap-gate.nix
+  - modules/stalwart.nix
+  - modules/podman.nix
+  - modules/apps.nix
 scope:
   - .
 ---
@@ -64,16 +74,16 @@ flowchart TD
 
 | Element | Path | Meaning |
 | --- | --- | --- |
-| `FlakeOutputs` | - | Flake output set that exports all reusable NixOS modules. |
-| `BaseModule` | - | Module for firewall, SSH hardening, and admin user setup. |
-| `SecretsModule` | - | Module that configures `sops-nix` and host age key paths. |
-| `WireguardModule` | - | Module for the `wg0` hub, peers, and forwarding rules. |
-| `CaddyModule` | - | Module for Caddy reverse proxy and reusable snippets. |
-| `CapModule` | - | Module for the dedicated Cap service and Valkey store. |
-| `CapGateModule` | - | Module for the CAP-gate forward-auth verification service. |
-| `StalwartModule` | - | Module for the Stalwart mail server with RocksDB storage. |
-| `PodmanModule` | - | Module for the Podman OCI container runtime. |
-| `NativeAppsModule` | - | Module group for native Codeberg web application services. |
+| `FlakeOutputs` | `flake.nix` | Flake output set that exports all reusable NixOS modules. |
+| `BaseModule` | `modules/base.nix` | Module for firewall, SSH hardening, and admin user setup. |
+| `SecretsModule` | `modules/secrets.nix` | Module that configures `sops-nix` and host age key paths. |
+| `WireguardModule` | `modules/wireguard.nix` | Module for the `wg0` hub, peers, and forwarding rules. |
+| `CaddyModule` | `modules/caddy.nix` | Module for Caddy reverse proxy and reusable snippets. |
+| `CapModule` | `modules/cap.nix` | Module for the dedicated Cap service and Valkey store. |
+| `CapGateModule` | `modules/cap-gate.nix` | Module for the CAP-gate forward-auth verification service. |
+| `StalwartModule` | `modules/stalwart.nix` | Module for the Stalwart mail server with RocksDB storage. |
+| `PodmanModule` | `modules/podman.nix` | Module for the Podman OCI container runtime. |
+| `NativeAppsModule` | `modules/apps.nix` | Module group for native Codeberg web application services. |
 | `Nixpkgs` | - | External `nixpkgs` flake input that supplies base packages. |
 | `SopsNix` | - | External `sops-nix` flake input that decrypts runtime secrets. |
 | `SecretsFlake` | - | External encrypted secrets repository shared across servers. |

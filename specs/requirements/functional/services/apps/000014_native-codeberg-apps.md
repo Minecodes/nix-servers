@@ -4,17 +4,18 @@ title: Provide Native Systemd Modules for Custom Codeberg Apps
 kind: functional
 status: approved
 owner: Minecodes
-updated: 2026-12-31
+updated: 2027-01-01
 structures:
   - "000001"
-implementation: null
+implementation:
+  - modules/apps.nix
 scope:
   - .
 ---
 
 # Provide Native Systemd Modules for Custom Codeberg Apps
 
-`srv.apps.mcds`, `srv.apps.hilfe`, `srv.apps.api`, and `srv.apps.pics` must accept Nix packages built from Codeberg inputs.
+`srv.apps.api` must accept a deterministic Nix package built from Codeberg with `buildGoModule`.
 Each app unit must bind to a configurable `127.0.0.1` port and load secrets via `EnvironmentFile`.
 Each app unit must set `DynamicUser = true`, `NoNewPrivileges = true`, `PrivateTmp = true`, and `ProtectSystem = "strict"`.
 

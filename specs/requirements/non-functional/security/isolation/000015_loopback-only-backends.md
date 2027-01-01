@@ -7,7 +7,12 @@ owner: Minecodes
 updated: 2026-12-31
 structures:
   - "000001"
-implementation: null
+implementation:
+  - modules/cap.nix
+  - modules/cap-gate.nix
+  - modules/stalwart.nix
+  - modules/podman.nix
+  - modules/apps.nix
 scope:
   - .
 ---

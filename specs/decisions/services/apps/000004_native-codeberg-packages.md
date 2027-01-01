@@ -1,41 +1,43 @@
 ---
 id: "000004"
-title: Package Custom Web Apps as Native NixOS Services
+title: Run Go Apps Natively and Containerized Web Apps via Podman
 kind: decision
 status: approved
 owner: Minecodes
-updated: 2026-12-31
-implementation: null
+updated: 2027-01-01
+implementation:
+  - modules/apps.nix
+  - modules/podman.nix
 scope:
   - .
 ---
 
-# Package Custom Web Apps as Native NixOS Services
+# Run Go Apps Natively and Containerized Web Apps via Podman
 
-`nix-servers` must run custom Codeberg applications as native Nix-built systemd services instead of containers.
+`nix-servers` must run `api.mcds.moe` as a native NixOS service and run `mcds.moe`, `hilfe.thohme.de`, and `pics.mcds.moe` via Podman.
 
 ## Context
 
-Custom applications (`mcds.moe`, `hilfe.thohme.de`, `api.mcds.moe`, and `pics.mcds.moe`) live in Codeberg repositories.
-Small VPS hosts have limited memory for container runtimes and duplicate base images.
+`mcds.moe`, `hilfe.thohme.de`, and `pics.mcds.moe` use JavaScript toolchains that lack reliable Nix lockfile hashes.
+`api.mcds.moe` is a pure Go 1.25 application with `go.mod` and `go.sum` that supports deterministic `buildGoModule` builds.
 
 ## Decision
 
-`nix-servers` must define native systemd service modules that accept Nix packages built from Codeberg inputs.
-Each unit must run with strict systemd sandboxing and loopback-only binding.
+`nix-servers` must run `api.mcds.moe` as a hardened native systemd unit (`srv.apps.api`) with a deterministic `vendorHash`.
+`nix-servers` must run `mcds.moe`, `hilfe.thohme.de`, and `pics.mcds.moe` as pinned Podman OCI containers via `srv.podman`.
 
 ## Alternatives
 
 | Alternative | Cause to not choose it |
 | --- | --- |
-| Podman OCI containers. | Container layers consume extra RAM and disk on small VPS hosts. |
-| Reverse-proxy apps from another host over WireGuard. | Remote hosting adds failure points and cross-host latency. |
+| Build JavaScript apps with Nix fixed-output derivations. | Outdated lockfiles and native addons break reproducible Nix builds. |
+| Run every app including `api.mcds.moe` in Podman. | Go builds cleanly and deterministically with `buildGoModule` and lower overhead. |
 
 ## Consequences
 
-Native services lower memory overhead and let NixOS enforce uniform systemd hardening.
-Operators must maintain Nix package derivations whenever upstream app builds change.
+Pinned Podman images decouple frontend builds from Nix lockfile drift while keeping runtime tags immutable.
+`api.mcds.moe` stays reproducible in Nix without an extra container layer.
 
-Reason: Native NixOS units reduce resource usage and improve process isolation.
+Reason: Deterministic Go builds work natively while Podman avoids fragile JavaScript Nix packaging.
 
-Test: Confirm `srv.apps.mcds`, `srv.apps.hilfe`, `srv.apps.api`, and `srv.apps.pics` run as systemd units without OCI images.
+Test: Check `srv.apps.api` runs natively via systemd and `srv.podman` supports `mcds.moe`, `hilfe.thohme.de`, and `pics.mcds.moe`.

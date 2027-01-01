@@ -5,7 +5,8 @@ kind: convention
 status: approved
 owner: Minecodes
 updated: 2026-12-31
-implementation: null
+implementation:
+  - modules/
 scope:
   - .
 ---

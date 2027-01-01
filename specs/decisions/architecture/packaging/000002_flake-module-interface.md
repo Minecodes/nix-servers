@@ -5,7 +5,8 @@ kind: decision
 status: approved
 owner: Minecodes
 updated: 2026-12-31
-implementation: null
+implementation:
+  - flake.nix
 scope:
   - .
 ---

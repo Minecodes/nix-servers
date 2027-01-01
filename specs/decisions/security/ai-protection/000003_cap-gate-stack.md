@@ -5,7 +5,9 @@ kind: decision
 status: approved
 owner: Minecodes
 updated: 2026-12-31
-implementation: null
+implementation:
+  - modules/cap.nix
+  - modules/cap-gate.nix
 scope:
   - .
 ---

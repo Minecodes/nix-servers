@@ -2,12 +2,13 @@
 id: "000012"
 title: Provide Stalwart Mail Module with RocksDB and JMAP
 kind: functional
-status: draft
+status: approved
 owner: Minecodes
-updated: 2026-12-31
+updated: 2027-01-01
 structures:
   - "000001"
-implementation: null
+implementation:
+  - modules/stalwart.nix
 scope:
   - .
 ---

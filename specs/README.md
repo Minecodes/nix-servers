@@ -12,13 +12,15 @@ specs/
     functional/
       network/   wireguard
       security/  secrets
-      services/  apps, base, caddy, cap, podman, stalwart
+      services/  apps, base, caddy, cap, comin, podman, stalwart
     non-functional/
       security/  isolation, secrets
   structures/
     architecture/  modules
   conventions/
     modules/  options
+  workflow/
+    ci/  flake-updates
   decisions/
     architecture/  packaging
     security/      ai-protection
@@ -34,19 +36,21 @@ specs/
 | [000005](conventions/modules/options/000005_module-option-namespace.md) | Namespace Reusable Options Under srv | approved |
 | [000002](decisions/architecture/packaging/000002_flake-module-interface.md) | Export Reusable NixOS Modules as Flake Outputs | approved |
 | [000003](decisions/security/ai-protection/000003_cap-gate-stack.md) | Use CAP-gate and Dedicated Cap for AI Protection | approved |
-| [000004](decisions/services/apps/000004_native-codeberg-packages.md) | Package Custom Web Apps as Native NixOS Services | approved |
-| [000008](requirements/functional/network/wireguard/000008_wireguard-split-tunnel.md) | Provide WireGuard Hub and Split-Tunnel Forwarding | draft |
+| [000004](decisions/services/apps/000004_native-codeberg-packages.md) | Run Go Apps Natively and Containerized Web Apps via Podman | approved |
+| [000008](requirements/functional/network/wireguard/000008_wireguard-split-tunnel.md) | Provide WireGuard Hub and Split-Tunnel Forwarding | approved |
 | [000007](requirements/functional/security/secrets/000007_sops-secrets-integration.md) | Integrate SOPS Secrets with Host SSH Age Key | approved |
 | [000014](requirements/functional/services/apps/000014_native-codeberg-apps.md) | Provide Native Systemd Modules for Custom Codeberg Apps | approved |
 | [000006](requirements/functional/services/base/000006_ssh-and-users.md) | Harden Base SSH and Admin Access | approved |
 | [000009](requirements/functional/services/caddy/000009_caddy-reverse-proxy.md) | Provide Caddy Reverse Proxy with GDPR and CAP-gate Snippets | approved |
 | [000010](requirements/functional/services/cap/000010_dedicated-cap-service.md) | Provide Dedicated Cap Instance with Valkey | approved |
 | [000011](requirements/functional/services/cap/000011_cap-gate-service.md) | Provide CAP-gate Forward-Auth Service | approved |
+| [000018](requirements/functional/services/comin/000018_comin-gitops-deployment.md) | Provide Comin GitOps Pull Deployment Module | approved |
 | [000013](requirements/functional/services/podman/000013_podman-oci-runtime.md) | Provide Podman OCI Container Runtime Module | approved |
-| [000012](requirements/functional/services/stalwart/000012_stalwart-mail-server.md) | Provide Stalwart Mail Module with RocksDB and JMAP | draft |
+| [000012](requirements/functional/services/stalwart/000012_stalwart-mail-server.md) | Provide Stalwart Mail Module with RocksDB and JMAP | approved |
 | [000015](requirements/non-functional/security/isolation/000015_loopback-only-backends.md) | Bind Internal Service Backends to Loopback Only | approved |
 | [000016](requirements/non-functional/security/secrets/000016_no-plaintext-secrets.md) | Keep All Secrets Out of Nix Store and Git | approved |
 | [000001](structures/architecture/modules/000001_module-layout.md) | Reusable NixOS Server Module Layout | approved |
+| [000017](workflow/ci/flake-updates/000017_flake-update-action.md) | Update Flake Lock via Scheduled GitHub Action | approved |
 
 ## Upstream
 
