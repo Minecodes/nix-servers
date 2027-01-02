@@ -21,6 +21,7 @@
         comin = ./modules/comin.nix;
         pocketId = ./modules/pocket-id.nix;
         tinyauth = ./modules/tinyauth.nix;
+        ntfy = ./modules/ntfy.nix;
       };
     in
     {

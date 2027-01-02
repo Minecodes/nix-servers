@@ -4,7 +4,7 @@ title: Reusable NixOS Server Module Layout
 kind: structure
 status: approved
 owner: Minecodes
-updated: 2027-01-01
+updated: 2027-01-02
 diagram: component
 implementation:
   - flake.nix
@@ -19,6 +19,7 @@ implementation:
   - modules/apps.nix
   - modules/comin.nix
   - modules/pocket-id.nix
+  - modules/ntfy.nix
 scope:
   - .
 ---
@@ -49,6 +50,7 @@ flowchart TD
   NativeAppsModule["srv.apps"]
   CominModule["srv.comin"]
   PocketIdModule["srv.pocketId"]
+  NtfyModule["srv.ntfy"]
 
   Nixpkgs --> FlakeOutputs
   SopsNix --> SecretsModule
@@ -66,6 +68,7 @@ flowchart TD
   FlakeOutputs -->|exports| NativeAppsModule
   FlakeOutputs -->|exports| CominModule
   FlakeOutputs -->|exports| PocketIdModule
+  FlakeOutputs -->|exports| NtfyModule
 
   SecretsModule -->|keys| WireguardModule
   SecretsModule -->|env files| CapModule
@@ -73,6 +76,7 @@ flowchart TD
   SecretsModule -->|credentials| StalwartModule
   SecretsModule -->|env files| NativeAppsModule
   SecretsModule -->|credentials| PocketIdModule
+  SecretsModule -->|env files| NtfyModule
   CapModule -->|challenge API| CapGateModule
   CapGateModule -->|forward_auth| CaddyModule
 ```
@@ -93,6 +97,7 @@ flowchart TD
 | `NativeAppsModule` | `modules/apps.nix` | Module group for native Codeberg web application services. |
 | `CominModule` | `modules/comin.nix` | Module for comin GitOps pull-based NixOS deployment. |
 | `PocketIdModule` | `modules/pocket-id.nix` | Module for the Pocket ID passkey OIDC identity provider. |
+| `NtfyModule` | `modules/ntfy.nix` | Module for the declarative ntfy push notification server. |
 | `Nixpkgs` | - | External `nixpkgs` flake input that supplies base packages. |
 | `SopsNix` | - | External `sops-nix` flake input that decrypts runtime secrets. |
 | `SecretsFlake` | - | External encrypted secrets repository shared across servers. |
